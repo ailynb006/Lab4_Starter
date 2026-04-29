@@ -1,36 +1,34 @@
 /**
- * 
- * @param {*} num1, first number to add. 
- * @param {*} num2, second number to add. 
- * @param {*} add, boolean value to tell the function what to do. 
+ *
+ * @param {*} num1, first number to add.
+ * @param {*} num2, second number to add.
+ * @param {*} add, boolean value to tell the function what to do.
  * @returns The sum of the two numbers if add is true and false otherwise.
  */
 function sumValues(num1, num2, add) {
-    if (add) {
-        const result = 0;
-
-        result = num1 + num2;
-
-        return result;
+    if (!add || typeof num1 !== 'number' || typeof num2 !== 'number') {
+        return false;
     }
-    else {
-        return !add;
-    }
+    const result = num1 + num2;
+    return result;
 }
 
 /**
- * 
+ *
  * @param {*} prices, an array of the original price.
  * @param {*} discount, a number between 0-1 to represent the discount. 
  * @returns An array of each price's new price, after the discount is applied. Or false, if prices array is empty.
  */
 function discountPrices(prices, discount) {
+    if (!Array.isArray(prices) || prices.length === 0 || typeof discount !== 'number') {
+        return false;
+    }
     const discounted = []
     const length = prices.length;
-    let discountedPrice = 0
-    for(let i = 0; i < length; i++) {
-        discountedPrice += prices[i] * (1 - discount);
-        discounted.push(discountedPrice);
+    for (let i = 0; i < length; i++) {
+        let discountedPrice = prices[i] * (1 - discount);
+        const finalPrice = Math.round(discountedPrice * 100) / 100;
+        discounted.push(finalPrice);
     }
 
     return discounted;
